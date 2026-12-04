@@ -1,13 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ongdigimais</title>
+    <title>Ong-DigiMais · Gestão de Doações</title>
   </head>
   <body>
-    <div id="app"></div>
+    <header class="topo">
+      <div class="container topo-conteudo">
+        <a href="#/doadores" class="marca">Ong-DigiMais</a>
+        <nav aria-label="Navegação principal" class="menu">
+          <a href="#/doadores">Doadores</a>
+          <a href="#/doacoes">Doações</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="app" class="container"></main>
+
+    <footer class="rodape">
+      <div class="container">
+        <p>Ong-DigiMais · Projeto Integrador Extensionista II</p>
+      </div>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
