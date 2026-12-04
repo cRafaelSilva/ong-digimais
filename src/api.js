@@ -1,10 +1,33 @@
+const CHAVE_TOKEN = "ongdigimais_token";
+const CHAVE_NOME = "ongdigimais_usuario";
+
+export function lerToken() {
+  return localStorage.getItem(CHAVE_TOKEN);
+}
+
+export function lerNomeUsuario() {
+  return localStorage.getItem(CHAVE_NOME);
+}
+
+export function sair() {
+  localStorage.removeItem(CHAVE_TOKEN);
+  localStorage.removeItem(CHAVE_NOME);
+}
+
 async function requisitar(caminho, opcoes = {}) {
+  const headers = { ...opcoes.headers };
+  if (opcoes.body) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  const token = lerToken();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
   let resposta;
   try {
-    resposta = await fetch(`/api${caminho}`, {
-      headers: { "Content-Type": "application/json", ...opcoes.headers },
-      ...opcoes,
-    });
+    resposta = await fetch(`/api${caminho}`, { ...opcoes, headers });
   } catch {
     throw new Error("Sem conexão com o servidor. Verifique se a API está rodando.");
   }
@@ -17,6 +40,16 @@ async function requisitar(caminho, opcoes = {}) {
   }
 
   return dados;
+}
+
+export async function entrar(email, senha) {
+  const dados = await requisitar("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email, senha }),
+  });
+  localStorage.setItem(CHAVE_TOKEN, dados.token);
+  localStorage.setItem(CHAVE_NOME, dados.usuario.nome);
+  return dados.usuario;
 }
 
 export const listarDoadores = () => requisitar("/doadores");
