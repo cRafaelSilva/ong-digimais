@@ -1,17 +1,33 @@
 import "./style.css";
+import { renderizarDoacoes } from "./pages/doacoes.js";
+import { renderizarDoadores } from "./pages/doadores.js";
 
 const app = document.querySelector("#app");
-app.innerHTML = `<h1>Ong - DigiMais</h1>
-    <p>Status da API: <strong id="status">verificando...</strong></p>`;
 
-async function verificarApi() {
-  const status = document.querySelector("#status");
-  try {
-    const resposta = await fetch("/api/health");
-    const dados = await resposta.json();
-    status.textContent = `${dados.status} (${dados.hora})`;
-  } catch {
-    status.textContent = "API fora do ar";
+const rotas = {
+  "#/doadores": renderizarDoadores,
+  "#/doacoes": renderizarDoacoes,
+};
+
+function atualizarMenu(rotaAtual) {
+  for (const link of document.querySelectorAll(".menu a")) {
+    if (link.getAttribute("href") === rotaAtual) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   }
 }
-verificarApi();
+
+async function navegar() {
+  const hash = window.location.hash;
+  const rotaAtual = rotas[hash] ? hash : "#/doadores";
+  atualizarMenu(rotaAtual);
+  await rotas[rotaAtual](app);
+}
+
+window.addEventListener("hashchange", () => {
+  void navegar();
+});
+
+void navegar();
