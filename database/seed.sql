@@ -1,6 +1,9 @@
 SET NAMES utf8mb4;
 USE ongdigimais;
 
+INSERT INTO usuario(nome,email, senha_hash) VALUES
+('Voluntário Demo', 'voluntario@exemplo.com', '$2b$10$PvZ7UI0dJKVjyFuYXxIpUuI.zY6udq73J75HFkAtGPMPBsWrxx2/y');
+
 INSERT INTO categoria (nome) VALUES
   ('Alimento'),
   ('Higiene'),

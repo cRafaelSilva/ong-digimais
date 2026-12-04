@@ -3,6 +3,14 @@ DROP DATABASE IF EXISTS ongdigimais;
 CREATE DATABASE ongdigimais CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ongdigimais;
 
+CREATE TABLE usuario (
+  id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+  nome       VARCHAR(100) NOT NULL,
+  email      VARCHAR(100) NOT NULL UNIQUE,
+  senha_hash CHAR(60) NOT NULL,
+  criado_em  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE doador (
   id_doador INT AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(150) NOT NULL,
